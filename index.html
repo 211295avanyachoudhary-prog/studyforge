@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyForge — NEET/JEE Tracker</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════ LOADER ═══════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">SF</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Initializing StudyForge...</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ LANDING ══════ -->
+  <section id="landing">
+    <div class="landing-bg-grid"></div>
+    <div class="landing-glow g1"></div>
+    <div class="landing-glow g2"></div>
+
+    <nav class="land-nav">
+      <span class="brand">Study<span>Forge</span></span>
+      <button class="btn-ghost" onclick="enterDashboard()">Open Dashboard →</button>
+    </nav>
+
+    <div class="landing-hero">
+      <div class="badge">Built for NEET · JEE · UPSC</div>
+      <h1>Turn study sessions<br><span class="grad-text">into results.</span></h1>
+      <p class="hero-sub">Track hours, smash tasks, never miss a revision.<br>Your edge over every other aspirant starts here.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="enterDashboard()">Start Tracking Free</button>
+        <button class="btn-ghost" onclick="scrollFeatures()">See Features ↓</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hnum">∞</span><span>Study Logs</span></div>
+        <div class="hstat"><span class="hnum">🔥</span><span>Streak System</span></div>
+        <div class="hstat"><span class="hnum">📅</span><span>Spaced Repetition</span></div>
+      </div>
+    </div>
+
+    <div class="features-section" id="features">
+      <h2>Everything you need. <span class="grad-text">Nothing you don't.</span></h2>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">📓</div>
+          <h3>Daily Study Log</h3>
+          <p>Log subjects, topics & hours. Build a clear picture of your preparation.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">✅</div>
+          <h3>Smart Task List</h3>
+          <p>Priority-tagged to-do list with Red / Yellow / Green urgency system.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🧠</div>
+          <h3>Spaced Repetition</h3>
+          <p>Auto-schedule revision dates so nothing slips from your memory.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📊</div>
+          <h3>Progress Charts</h3>
+          <p>Weekly bar chart of study hours. Visual proof of your consistency.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔥</div>
+          <h3>Streak Tracker</h3>
+          <p>Mark days complete and grow your study streak. Momentum matters.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">💡</div>
+          <h3>Daily Guidance</h3>
+          <p>"What to Study Today" is auto-generated from due revisions + tasks.</p>
+        </div>
+      </div>
+      <button class="btn-primary big" onclick="enterDashboard()">Launch Dashboard →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ DASHBOARD ════ -->
+  <section id="dashboard" class="hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-brand">Study<span>Forge</span></div>
+      <nav class="sb-nav">
+        <button class="sb-btn active" data-tab="overview" onclick="switchTab(this,'overview')">
+          <span class="sb-icon">⬡</span> Overview
+        </button>
+        <button class="sb-btn" data-tab="log" onclick="switchTab(this,'log')">
+          <span class="sb-icon">📓</span> Study Log
+        </button>
+        <button class="sb-btn" data-tab="tasks" onclick="switchTab(this,'tasks')">
+          <span class="sb-icon">✅</span> Tasks
+        </button>
+        <button class="sb-btn" data-tab="revision" onclick="switchTab(this,'revision')">
+          <span class="sb-icon">🧠</span> Revisions
+        </button>
+        <button class="sb-btn" data-tab="progress" onclick="switchTab(this,'progress')">
+          <span class="sb-icon">📊</span> Progress
+        </button>
+      </nav>
+      <div class="sb-bottom">
+        <button class="btn-danger-sm" onclick="confirmReset()">🗑 Reset Data</button>
+        <button class="btn-ghost-sm" onclick="goLanding()">← Exit</button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <div class="mobile-topbar">
+      <span class="brand">Study<span>Forge</span></span>
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+
+      <!-- ─── OVERVIEW TAB ─── -->
+      <div class="tab-pane active" id="tab-overview">
+        <div class="tab-header">
+          <div>
+            <h2>Good <span id="greetTime">morning</span>, Aspirant 👋</h2>
+            <p class="tab-sub" id="todayDate"></p>
+          </div>
+          <button class="btn-primary" onclick="markDayComplete()">🏁 Mark Day Complete</button>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-card glass" id="quoteCard">
+          <span class="quote-icon">✦</span>
+          <p id="quoteText">Loading motivation...</p>
+          <button class="icon-btn" onclick="newQuote()" title="New quote">↻</button>
+        </div>
+
+        <!-- Stats row -->
+        <div class="stats-row">
+          <div class="stat-card glass">
+            <div class="stat-label">Today's Hours</div>
+            <div class="stat-val" id="todayHours">0h 0m</div>
+          </div>
+          <div class="stat-card glass">
+            <div class="stat-label">Week Total</div>
+            <div class="stat-val" id="weekHours">0h</div>
+          </div>
+          <div class="stat-card glass">
+            <div class="stat-label">Study Streak</div>
+            <div class="stat-val" id="streakVal">🔥 0 days</div>
+          </div>
+          <div class="stat-card glass">
+            <div class="stat-label">Tasks Done</div>
+            <div class="stat-val" id="tasksDone">0 / 0</div>
+          </div>
+        </div>
+
+        <!-- What to study today -->
+        <div class="section-block glass">
+          <h3 class="section-title">🎯 What to Study Today</h3>
+          <div id="studyTodayList"><p class="empty-msg">No pending tasks or revisions — add some!</p></div>
+        </div>
+
+        <!-- Pending Revisions -->
+        <div class="section-block glass">
+          <h3 class="section-title">📅 Pending Revisions</h3>
+          <div id="pendingRevList"><p class="empty-msg">All caught up! No pending revisions.</p></div>
+        </div>
+      </div>
+
+      <!-- ─── STUDY LOG TAB ─── -->
+      <div class="tab-pane hidden" id="tab-log">
+        <div class="tab-header">
+          <h2>📓 Study Log</h2>
+        </div>
+        <div class="form-card glass">
+          <h3>Add Study Session</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="logSubject" placeholder="e.g. Physics" />
+            </div>
+            <div class="form-group">
+              <label>Topic</label>
+              <input type="text" id="logTopic" placeholder="e.g. Kinematics" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hours</label>
+              <input type="number" id="logHours" min="0" max="24" placeholder="2" />
+            </div>
+            <div class="form-group">
+              <label>Minutes</label>
+              <input type="number" id="logMins" min="0" max="59" placeholder="30" />
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="logDate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notes (optional)</label>
+            <textarea id="logNotes" rows="2" placeholder="Key concepts covered..."></textarea>
+          </div>
+          <button class="btn-primary" onclick="addStudyLog()">+ Add Session</button>
+        </div>
+
+        <div class="log-list" id="logList"></div>
+      </div>
+
+      <!-- ─── TASKS TAB ─── -->
+      <div class="tab-pane hidden" id="tab-tasks">
+        <div class="tab-header">
+          <h2>✅ Task List</h2>
+        </div>
+        <div class="form-card glass">
+          <h3>Add Task</h3>
+          <div class="form-row">
+            <div class="form-group grow">
+              <label>Task</label>
+              <input type="text" id="taskInput" placeholder="e.g. Solve 50 MCQs on Thermodynamics" />
+            </div>
+            <div class="form-group">
+              <label>Priority</label>
+              <select id="taskPriority">
+                <option value="high">🔴 High</option>
+                <option value="medium">🟡 Medium</option>
+                <option value="low">🟢 Low</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="taskSubject" placeholder="Physics" />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addTask()">+ Add Task</button>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterTasks('all',this)">All</button>
+          <button class="filter-btn" onclick="filterTasks('high',this)">🔴 High</button>
+          <button class="filter-btn" onclick="filterTasks('medium',this)">🟡 Medium</button>
+          <button class="filter-btn" onclick="filterTasks('low',this)">🟢 Low</button>
+          <button class="filter-btn" onclick="filterTasks('done',this)">✅ Done</button>
+        </div>
+        <div id="taskList"></div>
+      </div>
+
+      <!-- ─── REVISION TAB ─── -->
+      <div class="tab-pane hidden" id="tab-revision">
+        <div class="tab-header">
+          <h2>🧠 Spaced Repetition</h2>
+        </div>
+        <div class="form-card glass">
+          <h3>Add Topic for Revision</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="revSubject" placeholder="e.g. Chemistry" />
+            </div>
+            <div class="form-group grow">
+              <label>Topic</label>
+              <input type="text" id="revTopic" placeholder="e.g. Organic Reactions" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Studied</label>
+              <input type="date" id="revDate" />
+            </div>
+            <div class="form-group">
+              <label>Revision Interval</label>
+              <select id="revInterval">
+                <option value="1">Tomorrow (1 day)</option>
+                <option value="3" selected>3 days</option>
+                <option value="7">1 week</option>
+                <option value="14">2 weeks</option>
+                <option value="30">1 month</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addRevision()">+ Schedule Revision</button>
+        </div>
+
+        <div id="revisionList"></div>
+      </div>
+
+      <!-- ─── PROGRESS TAB ─── -->
+      <div class="tab-pane hidden" id="tab-progress">
+        <div class="tab-header">
+          <h2>📊 Progress</h2>
+        </div>
+        <div class="progress-stats glass">
+          <div class="p-stat"><span class="p-val" id="p-total">0h</span><span>Total Hours</span></div>
+          <div class="p-stat"><span class="p-val" id="p-week">0h</span><span>This Week</span></div>
+          <div class="p-stat"><span class="p-val" id="p-streak">0</span><span>Day Streak</span></div>
+          <div class="p-stat"><span class="p-val" id="p-days">0</span><span>Days Logged</span></div>
+        </div>
+
+        <div class="section-block glass">
+          <h3 class="section-title">Last 7 Days — Hours Studied</h3>
+          <div class="chart-wrap">
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+        </div>
+
+        <div class="section-block glass">
+          <h3 class="section-title">Subject Breakdown</h3>
+          <div id="subjectBreakdown"></div>
+        </div>
+
+        <!-- Streak Calendar -->
+        <div class="section-block glass">
+          <h3 class="section-title">🔥 Streak Calendar</h3>
+          <div class="streak-cal" id="streakCal"></div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- ═══════════════════════════════════════ MODALS ════════ -->
+  <!-- Notification toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Confirm dialog -->
+  <div id="confirmModal" class="modal-bg hidden">
+    <div class="modal glass">
+      <h3>⚠️ Reset All Data?</h3>
+      <p>This will permanently delete all your logs, tasks, and revisions. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-danger" onclick="resetAllData()">Yes, Reset Everything</button>
+        <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
